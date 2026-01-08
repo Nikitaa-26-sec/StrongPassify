@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+
+    
+    <form method="POST">
+        <label>Enter Password:</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+
+        <button type="submit">Check Strength</button>
+    </form>
+
+
+    {% if strength %}
+        <div class="result">
+            Password Strength: 
+            <span class="{% if strength == 'Weak!' %}weak{% elif strength == 'Medium!' %}medium{% else %}strong{% endif %}">
+                {{ strength }}
+            </span>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
